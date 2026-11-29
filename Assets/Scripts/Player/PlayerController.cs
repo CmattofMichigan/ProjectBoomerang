@@ -60,6 +60,7 @@ public partial class PlayerController : MonoBehaviour
     private CharacterController characterController;
     private AbilityManager abilityManager;
     private PlayerRotation playerRotation;
+    [SerializeField] Animator animator;
     [SerializeField] private Transform cameraTransform;
 
     [Header("Player Input")]
@@ -162,12 +163,19 @@ public partial class PlayerController : MonoBehaviour
         {
             return;
         }
+
         Debug.Log($"State changed from {currentState} to {newState}");
         currentState = newState;
+        if (animator != null)
+        {
+            animator.CrossFadeInFixedTime(newState.ToString(), 0.15f);
+        }
+        
     }
 
     private void UpdateIdle()
     {
+        
         float groundVelocity = -2f;
         velocity.y = groundVelocity;
 
@@ -196,6 +204,7 @@ public partial class PlayerController : MonoBehaviour
 
     private void UpdateWalk()
     {
+        
         float groundVelocity = -2f;
         velocity.y = groundVelocity;
 
@@ -227,6 +236,7 @@ public partial class PlayerController : MonoBehaviour
 
     private void UpdateJump()
     {
+        
 
         AirMovement();
 
@@ -261,6 +271,7 @@ public partial class PlayerController : MonoBehaviour
 
     private void UpdateFall()
     {
+        
         AirMovement();
 
         coyoteTimeCounter -= Time.deltaTime;
