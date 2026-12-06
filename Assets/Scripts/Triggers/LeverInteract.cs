@@ -25,12 +25,12 @@ public class LeverInteract : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Boomerang") && (!isTriggered)){
             isTriggered = true;
-            pivot.rotation = Quaternion.Euler(30, 0, 0);
+            pivot.rotation *= Quaternion.Euler(60, 0, 0);
             target.activate();
         }
         else if (other.gameObject.CompareTag("Boomerang") && isTriggered && !singleTrigger){
             isTriggered = false;
-            pivot.rotation = Quaternion.Euler(-30, 0, 0);
+            pivot.rotation *= Quaternion.Euler(-60, 0, 0);
             target.activate();
         }
     }
