@@ -380,7 +380,15 @@ public partial class PlayerController : MonoBehaviour
     // takes movement input and applies it to the player's velocity
     private void UpdateVelocity()
     {
-        characterController.Move(velocity * Time.deltaTime);
+        //characterController.Move(velocity * Time.deltaTime);
+        Vector3 platformMovement = Vector3.zero;
+
+        if (currentPlatform != null && velocity.y <= 0f)
+        {
+            platformMovement = currentPlatform.GetMovement();
+        }
+
+        characterController.Move(velocity * Time.deltaTime + platformMovement);
     }
 
     private void UpdateTargetDirection()
